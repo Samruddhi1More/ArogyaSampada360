@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Arogya Sampada 360">
+  <circle cx="40" cy="40" r="38" fill="#F7F8F9"/>
+  <path d="M18 46c8-18 16-24 22-26 2 8-1 16-8 24-6 6-12 8-14 2z" fill="#A7D37F"/>
+  <path d="M62 46c-8-18-16-24-22-26-2 8 1 16 8 24 6 6 12 8 14 2z" fill="#3A9D5D"/>
+  <path d="M24 28c10-12 22-14 32-8-8 2-14 8-16 16-8-2-13-4-16-8z" fill="#0F5D2F"/>
+  <circle cx="40" cy="40" r="18" fill="none" stroke="#0F5D2F" stroke-width="2.5"/>
+  <circle cx="40" cy="33" r="3.2" fill="#0F5D2F"/>
+  <path d="M40 37.5c-4.5 1-7 4.2-7.5 8.5h15c-.5-4.3-3-7.5-7.5-8.5z" fill="#0F5D2F"/>
+  <path d="M31 48c3 3 6 4.5 9 4.5s6-1.5 9-4.5" fill="none" stroke="#0F5D2F" stroke-width="2" stroke-linecap="round"/>
+</svg>

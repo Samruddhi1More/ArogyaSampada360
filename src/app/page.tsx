@@ -1,210 +1,268 @@
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Chip } from "@/components/ui/Chip";
-import { Container } from "@/components/ui/Container";
-import { HeartIcon, IconCircle, LeafIcon, LotusIcon, PeopleIcon, ArrowIcon } from "@/components/ui/Icons";
-import { Photo, PhotoCredit } from "@/components/ui/Photo";
-import { Section, SectionHeading } from "@/components/ui/Section";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { events, getEventStatus } from "@/content/events";
-import { impactSource, impactStats } from "@/content/impact";
-import { programs } from "@/content/programs";
-import { planner } from "@/content/resources";
-import { site } from "@/content/site";
-import { getImages } from "@/lib/unsplash";
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { FounderPortrait, Monogram, Photo } from "@/components/ui/Photo";
+import { PhotoCaption } from "@/components/ui/PhotoCaption";
+import { Section, SectionHeading } from "@/components/ui/Section";
+import { StatRing } from "@/components/ui/StatRing";
+import { ArrowIcon, LeafIcon } from "@/components/ui/Icons";
+import { WaveDivider } from "@/components/ui/WaveDivider";
+import { FocusBar } from "@/components/sections/FocusBar";
+import { ProgramSplit } from "@/components/sections/ProgramSplit";
+import { founders, pillars } from "@/content/about";
+import { impactStats } from "@/content/impact";
+import { site } from "@/content/site";
+import { getImageFit, getReportImage } from "@/lib/images";
 
-export default async function HomePage() {
-  const images = await getImages([
-    "hero",
-    "food",
-    "workshop",
-    "women",
-    "cricket",
-    "portrait",
-    "leaves",
-  ]);
+const pillarShort = [
+  "Everyday nutrition education families can use at home.",
+  "Accessible movement, including regular yoga.",
+  "A balanced, sustainable relationship with food.",
+  "Practical support for stress, sleep, and daily strain.",
+  "Responsible educational guidance, never a substitute for medical care.",
+  "Camps, yoga, awards, and outreach that keep people connected.",
+];
+
+export default function HomePage() {
+  const hero = getReportImage("yogaDay2026");
+  const founder = getReportImage("founder");
+  const yogaImage = getReportImage("yogaBlindSchool");
+  const campImage = getReportImage("campRuturang");
+  const manikarnika = getReportImage("manikarnika2026");
+  const apl = getReportImage("apl2026");
+  const yogaDay = getReportImage("yogaDay2026");
+  const children = getReportImage("children2025");
 
   return (
-    <>
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Photo image={images.hero} priority className="h-full min-h-[560px]" sizes="100vw" />
-          <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/70 to-transparent" />
-        </div>
-        <Container className="relative grid min-h-[560px] items-center py-16 lg:grid-cols-2">
+    <div className="leaf-wash">
+      <section className="relative min-h-[85vh] overflow-hidden">
+        <Photo image={hero} priority className="absolute inset-0 h-full" sizes="100vw" />
+        <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/80 to-cream/20" />
+        <Container className="relative flex min-h-[85vh] items-center py-16">
           <div className="max-w-xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-wellness">
-              {site.name}
-            </p>
-            <h1 className="mt-4 font-display text-5xl leading-tight text-forest sm:text-6xl">
+            <h1 className="font-display text-5xl leading-tight text-forest sm:text-6xl">
               To be FIT is a <span className="italic">new RICH...!</span>
             </h1>
             <p className="mt-5 text-lg text-muted">{site.supportingLine}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button href="/programs">
-                Explore Our Programs <ArrowIcon />
+                Explore programs <ArrowIcon />
               </Button>
-              <Button href="/events" variant="secondary">
-                See Events
-              </Button>
-              <Button href="/resources" variant="secondary">
-                Start Learning
+              <Button href="/impact" variant="ghost">
+                See our work <ArrowIcon />
               </Button>
             </div>
           </div>
         </Container>
       </section>
 
-      <Container className="-mt-10 relative z-10">
-        <div className="grid gap-4 rounded-[2rem] border border-line bg-white p-5 shadow-[0_16px_40px_rgba(15,93,47,0.08)] sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { icon: <HeartIcon />, label: "Health & Weight Coaching" },
-            { icon: <LotusIcon />, label: "Women's Empowerment" },
-            { icon: <PeopleIcon />, label: "Community Events" },
-            { icon: <LeafIcon />, label: "Holistic Wellness" },
-          ].map((item) => (
-            <div key={item.label} className="flex items-center gap-3 rounded-2xl px-3 py-2">
-              <IconCircle>{item.icon}</IconCircle>
-              <p className="text-sm font-semibold text-forest">{item.label}</p>
+      <FocusBar />
+
+      <Section>
+        <SectionHeading
+          eyebrow={`Who is ${site.name}`}
+          title="A trust for prevention before crisis"
+          description="Aarogya Sampada 360° is a nationwide registered trust that builds everyday health awareness so individuals and families can stay healthy long before a crisis begins."
+        />
+        <blockquote className="max-w-3xl font-display text-3xl italic leading-snug text-forest">
+          {site.motto}
+        </blockquote>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="flex items-center gap-4">
+            <FounderPortrait image={founder} className="h-28 w-28 shrink-0" />
+            <div>
+              <h2 className="font-display text-2xl text-forest">{founders[0].name}</h2>
+              <p className="text-sm text-muted">{founders[0].role}</p>
             </div>
-          ))}
+          </div>
+          <div className="flex items-center gap-4">
+            <Monogram initials="SS" className="h-28 w-28 shrink-0" />
+            <div>
+              <h2 className="font-display text-2xl text-forest">{founders[1].name}</h2>
+              <p className="text-sm text-muted">{founders[1].role}</p>
+            </div>
+          </div>
         </div>
-      </Container>
-
-      <Section>
-        <SectionHeading
-          eyebrow="About the trust"
-          title="A wellness community in Pune"
-          description={site.description}
-        />
-        <Button href="/about" variant="secondary">
-          Learn more about us
-        </Button>
+        <Link href="/about" className="mt-8 inline-flex text-sm font-semibold text-forest">
+          Read the full story →
+        </Link>
       </Section>
 
-      <Section className="bg-white/60">
+      <Section className="bg-white">
         <SectionHeading
-          eyebrow="Programs"
-          title="Support for your health, and training to guide others"
-          description="Two core programs sit at the heart of the community: personal metabolic-health coaching and health coach training."
+          eyebrow="How we work"
+          title="A 360° circle of daily care"
+          description="Six pillars guide food, movement, rest, and community support."
         />
-        <div className="grid gap-6 md:grid-cols-2">
-          {programs.map((program) => (
-            <Card key={program.slug} className="overflow-hidden p-0">
-              <Photo
-                image={program.imageKey === "food" ? images.food : images.workshop}
-                className="h-52"
-              />
-              <div className="p-6">
-                <h3 className="font-display text-2xl text-forest">{program.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted">{program.summary}</p>
-                <Link href={program.href} className="mt-5 inline-flex text-sm font-semibold text-forest">
-                  Explore this program →
-                </Link>
+        <div className="relative mx-auto hidden h-[840px] w-[840px] lg:block">
+          <div className="absolute inset-[220px] rounded-full border border-fresh/70" aria-hidden="true" />
+          <div className="absolute left-1/2 top-1/2 flex h-36 w-36 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[6px] border-fresh bg-cream">
+            <span className="font-display text-3xl text-forest">360°</span>
+          </div>
+          {pillars.map((pillar, index) => {
+            const angle = (index * 60 - 90) * (Math.PI / 180);
+            const ringRadius = 200;
+            const markerOffset = 18;
+            const gap = 20;
+            const x = Math.cos(angle) * ringRadius;
+            const y = Math.sin(angle) * ringRadius;
+            const isTop = index === 0;
+            const isBottom = index === 3;
+            const isRight = index === 1 || index === 2;
+            const textClass = isTop
+              ? "absolute w-48 -translate-x-1/2 -translate-y-full text-center"
+              : isBottom
+                ? "absolute w-48 -translate-x-1/2 text-center"
+                : isRight
+                  ? "absolute w-48 -translate-y-1/2 text-left"
+                  : "absolute w-48 -translate-x-full -translate-y-1/2 text-right";
+            const textStyle = isTop
+              ? { left: "50%", top: `calc(50% + ${y - markerOffset - gap}px)` }
+              : isBottom
+                ? { left: "50%", top: `calc(50% + ${y + markerOffset + gap}px)` }
+                : isRight
+                  ? { left: `calc(50% + ${x + markerOffset + gap}px)`, top: `calc(50% + ${y}px)` }
+                  : { left: `calc(50% + ${x - markerOffset - gap}px)`, top: `calc(50% + ${y}px)` };
+
+            return (
+              <div key={pillar.title}>
+                <span
+                  className="absolute flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-fresh bg-cream text-xs font-semibold text-wellness"
+                  style={{ left: `calc(50% + ${x}px)`, top: `calc(50% + ${y}px)` }}
+                >
+                  0{index + 1}
+                </span>
+                <article className={textClass} style={textStyle}>
+                  <h3 className="font-display text-xl text-forest">{pillar.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{pillarShort[index]}</p>
+                </article>
               </div>
-            </Card>
-          ))}
+            );
+          })}
         </div>
+        <ol className="space-y-4 lg:hidden">
+          {pillars.map((pillar, index) => (
+            <li key={pillar.title} className="flex gap-4 rounded-3xl border border-line bg-cream p-4">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-fresh/40 text-forest">
+                <LeafIcon />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-wellness">0{index + 1}</p>
+                <h3 className="font-display text-xl text-forest">{pillar.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-muted">{pillarShort[index]}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </Section>
+
+      <section className="bg-forest py-14 text-white sm:py-[4.5rem] lg:py-28">
+        <Container>
+          <SectionHeading
+            light
+            eyebrow="Our reach"
+            title="Care that shows up in communities"
+            description="Camps, check-ups, and gatherings that help people act before a crisis."
+          />
+          <div className="grid gap-10 md:grid-cols-3">
+            {impactStats.map((stat) => (
+              <StatRing key={stat.label} value={stat.value} label={stat.label} light />
+            ))}
+          </div>
+          <div className="mt-10">
+            <Button href="/impact" variant="inverse">
+              See the full record
+            </Button>
+          </div>
+        </Container>
+      </section>
+      <WaveDivider />
 
       <Section>
         <SectionHeading
-          eyebrow="Events"
-          title="Community events across Pune"
-          description="Awards, sports, and generational outreach bring the wellness message into public life. Follow Instagram for registration links and announcements."
+          eyebrow="Take part"
+          title="Two ways to begin"
+          description="Start with a weekly practice, or bring a camp to your community."
         />
-        <div className="grid gap-6 md:grid-cols-3">
-          {events.slice(0, 3).map((event) => (
-            <Card key={event.slug}>
-              <Chip>{getEventStatus(event.sortDate)}</Chip>
-              <h3 className="mt-4 font-display text-2xl text-forest">{event.title}</h3>
-              <p className="mt-2 text-sm text-muted">{event.dateLabel}</p>
-              <p className="mt-1 text-sm text-muted">{event.venue}</p>
-              <Link href={`/events/${event.slug}`} className="mt-4 inline-flex text-sm font-semibold text-forest">
-                View event →
-              </Link>
-            </Card>
-          ))}
+        <div className="space-y-16">
+          <ProgramSplit
+            title="Regular Yoga Sessions"
+            summary="Weekday online Happy Morning Session and Sunday yoga at Blind School, Koregaon Park."
+            image={yogaImage}
+            facts={[
+              { label: "Weekdays", value: "Monday to Friday, 6:00 AM to 7:00 AM, online" },
+              { label: "Sunday", value: "Blind School & Home for Blind, Koregaon Park" },
+              { label: "Who it is for", value: "People who want a consistent movement practice" },
+              { label: "Format", value: "Online on weekdays, in person on Sundays" },
+            ]}
+            href="/programs/regular-yoga"
+            cta="Explore yoga sessions"
+            captionPlace="Blind School, Koregaon Park"
+            captionDate="Sunday yoga"
+          />
+          <ProgramSplit
+            title="Routine Wellness Camps"
+            summary="Health and check-up camps across Pune, Pimpri Chinchwad, Nashik, and partner campuses."
+            image={campImage}
+            reverse
+            facts={[
+              { label: "Report total", value: "10 camps and 670+ health check-ups" },
+              { label: "Who it is for", value: "Societies, seniors, neighbourhoods, and workplaces" },
+              { label: "Format", value: "On-site camps with basic health check-ups" },
+              { label: "Next step", value: "Request a camp for your group" },
+            ]}
+            href="/contact?interest=Wellness%20Camps"
+            cta="Request a camp"
+            captionPlace="Ruturang Society, Pune"
+            captionDate="1 June 2025"
+          />
+        </div>
+      </Section>
+
+      <Section className="bg-white">
+        <SectionHeading
+          eyebrow="Community"
+          title="Moments from the field"
+          description="Celebrations, sport, yoga, and care shared across generations."
+        />
+        <div className="grid gap-4 lg:grid-cols-4 lg:grid-rows-2">
+          <figure className="lg:col-span-2 lg:row-span-2">
+            <Photo image={manikarnika} className="h-72 lg:h-full" sizes="(max-width: 1024px) 100vw, 50vw" />
+            <PhotoCaption place="Nehru Memorial Hall, Pune" date="22 March 2026" />
+          </figure>
+          <figure>
+            <Photo image={apl} className="h-44" />
+            <PhotoCaption place="Pune" date="19 April 2026" />
+          </figure>
+          <figure>
+            <Photo image={yogaDay} className="h-44" />
+            <PhotoCaption place="Namdev Mandir Hall, Kasaba Peth" date="21 June 2026" />
+          </figure>
+          <figure className="lg:col-span-2">
+            <Photo image={children} fit={getImageFit(children)} className="h-56 bg-white p-3" />
+            <PhotoCaption place="Mahesh Vidyalaya, Kothrud" date="14 November 2025" />
+          </figure>
         </div>
         <div className="mt-8">
           <Button href="/events" variant="secondary">
-            See all events
+            All events
           </Button>
         </div>
       </Section>
 
-      <Section className="bg-white/60">
-        <SectionHeading
-          eyebrow="Impact"
-          title="Reported community reach"
-          description={impactSource}
-        />
-        <div className="grid gap-6 md:grid-cols-2">
-          {impactStats.map((stat) => (
-            <Card key={stat.value}>
-              <p className="font-display text-5xl text-forest">{stat.value}</p>
-              <p className="mt-3 text-muted">{stat.label}</p>
-            </Card>
-          ))}
-        </div>
-        <div className="mt-8">
-          <Button href="/impact" variant="secondary">
-            See our impact
-          </Button>
-        </div>
-      </Section>
-
-      <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              eyebrow="Resources"
-              title="Learn with us"
-              description="Educational videos on weight loss, nutrition, and metabolic health, plus the Women's Health Planner for daily habits."
-            />
-            <div className="flex flex-wrap gap-3">
-              <Button href="/resources">Start Learning</Button>
-              <Button href="/resources/womens-health-planner" variant="secondary">
-                {planner.title}
-              </Button>
-            </div>
+      <section className="bg-maroon py-14 text-white sm:py-20">
+        <Container>
+          <h2 className="font-display text-3xl sm:text-4xl">{site.communityLine}</h2>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button href="/get-involved" variant="inverse">
+              Join the community
+            </Button>
+            <Button href="/contact" variant="inverseOutline">
+              Contact us
+            </Button>
           </div>
-          <div>
-            <Photo image={images.portrait} className="h-80 rounded-[2rem]" />
-            <PhotoCredit image={images.portrait} />
-          </div>
-        </div>
-      </Section>
-
-      <Section className="bg-white/60">
-        <SectionHeading
-          eyebrow="Community"
-          title="Women, elders, children, and local partners"
-          description="The trust honours women, celebrates inspiring elders, and hosts children's activities focused on healthy habits and creativity. Stories and testimonials will be added as they are collected."
-        />
-        <div className="grid gap-6 md:grid-cols-3">
-          <Card>
-            <Photo image={images.women} className="mb-4 h-40 rounded-2xl" />
-            <h3 className="font-display text-xl text-forest">Women&apos;s recognition</h3>
-            <p className="mt-2 text-sm text-muted">Manikarnika Award and community honours.</p>
-          </Card>
-          <Card>
-            <Photo image={images.cricket} className="mb-4 h-40 rounded-2xl" />
-            <h3 className="font-display text-xl text-forest">Fitness events</h3>
-            <p className="mt-2 text-sm text-muted">APL brings play and health together.</p>
-          </Card>
-          <Card>
-            <Photo image={images.leaves} className="mb-4 h-40 rounded-2xl" />
-            <h3 className="font-display text-xl text-forest">Stay connected</h3>
-            <p className="mt-2 text-sm text-muted">
-              Instagram {site.instagramHandle} is the live hub for announcements.
-            </p>
-          </Card>
-        </div>
-      </Section>
-
-      <CtaBand />
-    </>
+        </Container>
+      </section>
+    </div>
   );
 }

@@ -1,16 +1,52 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { submitContact, type ContactState } from "@/app/contact/actions";
 import { interestOptions } from "@/content/site";
 
 const initialState: ContactState = { ok: false, message: "" };
 
+function fieldClass(error: string | undefined, sizing = "h-12") {
+  return `mt-2 w-full rounded-2xl border bg-white px-4 text-base ${sizing} ${error ? "border-maroon" : "border-line"}`;
+}
+
+function fieldA11y(field: string, error: string | undefined) {
+  return {
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error ? `${field}-error` : undefined,
+  };
+}
+
+function FieldError({ field, error }: { field: string; error?: string }) {
+  return error ? (
+    <p id={`${field}-error`} className="mt-1 text-sm text-maroon">
+      {error}
+    </p>
+  ) : null;
+}
+
 export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string }) {
   const [state, action, pending] = useActionState(submitContact, initialState);
+  const [interest, setInterest] = useState(defaultInterest);
+  const errors = state.errors ?? {};
+  const values = state.values;
+  const messageRequired = interest === "Other";
+
+  if (state.ok) {
+    return (
+      <div className="rounded-3xl bg-forest p-8 text-white">
+        <h2 className="font-display text-3xl">Inquiry received</h2>
+        <p className="mt-4 text-white/85">{state.message}</p>
+      </div>
+    );
+  }
 
   return (
-    <form action={action} className="space-y-4 rounded-3xl border border-line bg-white p-6">
+    <form
+      action={action}
+      noValidate
+      className="space-y-5 rounded-3xl border border-line bg-white p-6 lg:sticky lg:top-28"
+    >
       <div>
         <label htmlFor="name" className="text-sm font-semibold text-forest">
           Full name
@@ -19,9 +55,11 @@ export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string
           id="name"
           name="name"
           required
-          className="mt-2 w-full rounded-2xl border border-line px-4 py-3"
+          defaultValue={values?.name}
+          className={fieldClass(errors.name)}
+          {...fieldA11y("name", errors.name)}
         />
-        {state.errors?.name ? <p className="mt-1 text-sm text-maroon">{state.errors.name}</p> : null}
+        <FieldError field="name" error={errors.name} />
       </div>
       <div>
         <label htmlFor="email" className="text-sm font-semibold text-forest">
@@ -32,53 +70,65 @@ export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string
           name="email"
           type="email"
           required
-          className="mt-2 w-full rounded-2xl border border-line px-4 py-3"
+          defaultValue={values?.email}
+          className={fieldClass(errors.email)}
+          {...fieldA11y("email", errors.email)}
         />
-        {state.errors?.email ? <p className="mt-1 text-sm text-maroon">{state.errors.email}</p> : null}
+        <FieldError field="email" error={errors.email} />
       </div>
       <div>
         <label htmlFor="phone" className="text-sm font-semibold text-forest">
-          Phone <span className="font-normal text-muted">(optional)</span>
+          Phone
         </label>
-        <input id="phone" name="phone" className="mt-2 w-full rounded-2xl border border-line px-4 py-3" />
-        {state.errors?.phone ? <p className="mt-1 text-sm text-maroon">{state.errors.phone}</p> : null}
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          required
+          defaultValue={values?.phone}
+          className={fieldClass(errors.phone)}
+          {...fieldA11y("phone", errors.phone)}
+        />
+        <FieldError field="phone" error={errors.phone} />
       </div>
       <div>
         <label htmlFor="interest" className="text-sm font-semibold text-forest">
           Interest
         </label>
         <select
+          key={values?.interest ?? defaultInterest}
           id="interest"
           name="interest"
           required
-          defaultValue={defaultInterest}
-          className="mt-2 w-full rounded-2xl border border-line px-4 py-3"
+          defaultValue={values?.interest ?? defaultInterest}
+          onChange={(event) => setInterest(event.target.value)}
+          className={fieldClass(errors.interest)}
+          {...fieldA11y("interest", errors.interest)}
         >
-          <option value="">Select an option</option>
+          <option value="">Select an interest</option>
           {interestOptions.map((option) => (
             <option key={option} value={option}>
               {option}
             </option>
           ))}
         </select>
-        {state.errors?.interest ? (
-          <p className="mt-1 text-sm text-maroon">{state.errors.interest}</p>
-        ) : null}
+        <FieldError field="interest" error={errors.interest} />
       </div>
       <div>
         <label htmlFor="message" className="text-sm font-semibold text-forest">
           Message
+          {messageRequired ? null : <span className="font-normal text-muted"> (optional)</span>}
         </label>
         <textarea
           id="message"
           name="message"
-          required
+          required={messageRequired}
           rows={5}
-          className="mt-2 w-full rounded-2xl border border-line px-4 py-3"
+          defaultValue={values?.message}
+          className={fieldClass(errors.message, "py-3")}
+          {...fieldA11y("message", errors.message)}
         />
-        {state.errors?.message ? (
-          <p className="mt-1 text-sm text-maroon">{state.errors.message}</p>
-        ) : null}
+        <FieldError field="message" error={errors.message} />
       </div>
       <p className="text-xs text-muted">
         By sending this form you agree to the{" "}
@@ -94,8 +144,10 @@ export function ContactForm({ defaultInterest = "" }: { defaultInterest?: string
       >
         {pending ? "Sending..." : "Send inquiry"}
       </button>
-      {state.message ? (
-        <p className={`text-sm ${state.ok ? "text-forest" : "text-maroon"}`}>{state.message}</p>
+      {state.message && !state.ok ? (
+        <p role="alert" className="text-sm text-maroon">
+          {state.message}
+        </p>
       ) : null}
     </form>
   );

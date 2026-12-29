@@ -1,6 +1,9 @@
 import "server-only";
 
 import { cacheLife } from "next/cache";
+import { getReportImage, type ReportImageKey, type SiteImage } from "@/lib/images";
+
+export type { SiteImage };
 
 export type ImageKey =
   | "hero"
@@ -16,14 +19,15 @@ export type ImageKey =
   | "meditation"
   | "yoga";
 
-export type SiteImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  creditName?: string;
-  creditUrl?: string;
-  source: "unsplash" | "placeholder";
+const reportFallback: Partial<Record<ImageKey, ReportImageKey>> = {
+  hero: "team",
+  community: "team",
+  cricket: "apl2026",
+  seniors: "seniors2026",
+  children: "children2026",
+  women: "womensDay2025",
+  yoga: "yogaDay2026",
+  meditation: "yogaBlindSchool",
 };
 
 const photoMap: Record<ImageKey, { id: string; alt: string }> = {
@@ -140,6 +144,10 @@ async function fetchUnsplashPhoto(id: string, fallbackAlt: string): Promise<Site
 }
 
 export async function getImage(key: ImageKey): Promise<SiteImage> {
+  const reportKey = reportFallback[key];
+  if (reportKey) {
+    return getReportImage(reportKey);
+  }
   const photo = photoMap[key];
   return fetchUnsplashPhoto(photo.id, photo.alt);
 }

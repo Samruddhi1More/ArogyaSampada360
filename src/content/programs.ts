@@ -1,24 +1,27 @@
 export const programs = [
   {
-    slug: "weight-metabolic-health",
-    href: "/programs/weight-metabolic-health",
-    title: "Weight & Metabolic Health",
+    slug: "regular-yoga",
+    href: "/programs/regular-yoga",
+    title: "Regular Yoga Sessions",
     summary:
-      "Education, motivation, and community support for sustainable weight management, with a focus on gut health, liver health, and insulin sensitivity.",
-    audience:
-      "People seeking sustainable weight management and metabolic-health support.",
-    interest: "Weight & Metabolic Health",
-    imageKey: "food" as const,
+      "Weekday online Happy Morning Session from 6:00 AM to 7:00 AM, and Sunday yoga at Blind School & Home for Blind, Koregaon Park.",
+    audience: "People who want a consistent movement practice, including community sessions.",
+    format: "Online on weekdays, and in person on Sundays at Blind School, Koregaon Park.",
+    whoShouldJoin: "Anyone looking for a regular yoga habit, including community participants.",
+    interest: "Regular Yoga",
+    imageKey: "yogaBlindSchool" as const,
   },
   {
-    slug: "health-coach-training",
-    href: "/programs/health-coach-training",
-    title: "Health Coach Training",
+    slug: "wellness-camps",
+    href: "/programs/wellness-camps",
+    title: "Routine Wellness Camps",
     summary:
-      "Multi-day training workshops in Pune to mentor and certify new health coaches.",
-    audience: "People who want to learn to guide others toward healthier habits.",
-    interest: "Health Coach Training",
-    imageKey: "workshop" as const,
+      "Health and check-up camps across Pune, Pimpri Chinchwad, Nashik, and partner campuses.",
+    audience: "Communities, societies, senior citizens, and workplaces seeking preventive screenings.",
+    format: "On-site camps with health check-ups, and partner work such as PMC vaccination and ABHA registration where listed.",
+    whoShouldJoin: "Societies, neighbourhood groups, senior citizens, and workplaces that want a preventive camp.",
+    interest: "Wellness Camps",
+    imageKey: "campRuturang" as const,
   },
 ] as const;
 

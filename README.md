@@ -1,6 +1,6 @@
-# Arogya Sampada 360°
+# Aarogya Sampada 360°
 
-English marketing website for Arogya Sampada 360°, a Pune-based registered trust and wellness community.
+English marketing website for Aarogya Sampada 360°, a Pune-based registered trust and wellness community.
 
 ## Stack
 
@@ -14,18 +14,6 @@ English marketing website for Arogya Sampada 360°, a Pune-based registered trus
 
 ```bash
 npm install
-cp .env.example .env.local
-```
-
-Add your Unsplash access key to `.env.local`:
-
-```bash
-UNSPLASH_ACCESS_KEY=your_access_key
-```
-
-The Unsplash key is used only on the server for temporary photography. If the key is missing or the API fails, the site uses local placeholders.
-
-```bash
 npm run dev
 ```
 
@@ -41,14 +29,15 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Deploy on Vercel
 
 1. Import the GitHub repository `Samruddhi1More/ArogyaSampada360`.
-2. Add `UNSPLASH_ACCESS_KEY` in the Vercel project environment variables.
-3. Deploy.
+2. Deploy.
 
 Do not commit `.env.local` or any API keys.
 
 ## Content notes
 
-- Public contact currently uses Instagram `@aarogyasampada360`.
-- No street address or phone number is published until the trust confirms them.
+- Public name: Aarogya Sampada 360°
+- Address: C-7 Mantri Manor, Koregaon Park Lane No. 5, Pune 411001
+- Phones: 8806307070 / 7756892775
+- Emails: team@aarogyasampada360.com / sanjay@aarogyasampada360.com
 - Health pages include an educational disclaimer.
-- Temporary photos come from Unsplash and should be replaced with real community photography.
+- Photographs come from the Aarogya Sampada 360° Impact Report 2025-26.

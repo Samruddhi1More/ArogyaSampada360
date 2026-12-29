@@ -34,6 +34,8 @@ body {
   background: var(--cream);
   color: var(--ink);
   font-family: var(--font-montserrat), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
 }
 
 h1,
@@ -41,6 +43,7 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-playfair), serif;
+  letter-spacing: -0.02em;
 }
 
 :focus-visible {
@@ -59,4 +62,39 @@ h3,
   background:
     radial-gradient(120% 80% at 10% 120%, rgba(167, 211, 127, 0.28), transparent 50%),
     linear-gradient(180deg, #0f5d2f 0%, #0b4a26 100%);
+}
+
+.photo-fade {
+  animation: photo-fade 0.7s ease both;
+}
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes photo-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .photo-fade,
+  .hover-lift,
+  .hover-lift:hover {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
 }

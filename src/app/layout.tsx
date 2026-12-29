@@ -33,9 +33,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${montserrat.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col leaf-wash">
+      <body className="flex min-h-full flex-col bg-cream text-ink">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

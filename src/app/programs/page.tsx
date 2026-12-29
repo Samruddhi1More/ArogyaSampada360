@@ -1,117 +1,113 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Disclaimer } from "@/components/ui/Disclaimer";
-import { Photo } from "@/components/ui/Photo";
+import { IconCircle, LeafIcon } from "@/components/ui/Icons";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
+import { ProgramSplit } from "@/components/sections/ProgramSplit";
+import { communityInitiatives, pillars } from "@/content/about";
 import { programs } from "@/content/programs";
-import { getImages } from "@/lib/unsplash";
+import { getReportImage } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Programs",
-  description:
-    "Holistic health coaching, weight management, and health coach training from Arogya Sampada 360°.",
+  description: "Yoga sessions, wellness camps, and the six pillars of Aarogya Sampada 360°.",
 };
 
-export default async function ProgramsPage() {
-  const images = await getImages(["food", "workshop"]);
+const yogaFacts = [
+  { label: "Time", value: "Monday to Friday, 6:00 AM to 7:00 AM" },
+  { label: "Format", value: "Online on weekdays, in person on Sundays" },
+  { label: "Who it is for", value: "People who want a consistent movement practice" },
+  { label: "Place", value: "Blind School, Koregaon Park, on Sundays" },
+];
 
+const campFacts = [
+  { label: "Format", value: "On-site health and check-up camps" },
+  { label: "Who it is for", value: "Societies, seniors, neighbourhoods, and workplaces" },
+  { label: "Reach", value: "Pune, Pimpri Chinchwad, Nashik, and partner campuses" },
+  { label: "Next step", value: "Request a camp for your group" },
+];
+
+export default function ProgramsPage() {
   return (
     <>
       <PageHero
+        variant="full"
         eyebrow="Programs"
-        title="Health coaching and coach training"
-        description="Arogya Sampada 360° offers education, motivation, and community support for healthier living, plus multi-day workshops for new health coaches in Pune."
+        title="How we help people stay well"
+        description="Regular yoga, routine wellness camps, and the six pillars that guide daily habits."
+        image={getReportImage("yogaBlindSchool")}
+        captionPlace="Blind School, Koregaon Park"
+        captionDate="Sunday yoga"
       />
       <Section>
-        <Disclaimer />
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {programs.map((program) => (
-            <Card key={program.slug} className="overflow-hidden p-0">
-              <Photo
-                image={program.imageKey === "food" ? images.food : images.workshop}
-                className="h-56"
-              />
-              <div className="p-6">
-                <h2 className="font-display text-3xl text-forest">{program.title}</h2>
-                <p className="mt-3 text-sm leading-6 text-muted">{program.summary}</p>
-                <p className="mt-3 text-sm text-ink">{program.audience}</p>
-                <Link href={program.href} className="mt-5 inline-flex text-sm font-semibold text-forest">
-                  Explore this program →
-                </Link>
-              </div>
-            </Card>
-          ))}
+        <SectionHeading
+          title="Two ways to take part"
+          description="Join a regular yoga practice, or ask about a wellness camp for a society, workplace, or community group."
+        />
+        <div className="space-y-16">
+          <ProgramSplit
+            title={programs[0].title}
+            summary={programs[0].summary}
+            image={getReportImage(programs[0].imageKey)}
+            facts={yogaFacts}
+            href={programs[0].href}
+            cta="Explore this program"
+            captionPlace="Blind School, Koregaon Park"
+          />
+          <ProgramSplit
+            title={programs[1].title}
+            summary={programs[1].summary}
+            image={getReportImage(programs[1].imageKey)}
+            facts={campFacts}
+            href={programs[1].href}
+            cta="Explore this program"
+            reverse
+            captionPlace="Ruturang Society, Pune"
+            captionDate="1 June 2025"
+          />
         </div>
+        <Disclaimer className="mt-10" />
       </Section>
-      <Section className="bg-white/60">
-        <SectionHeading title="Who each program is for" />
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card>
-            <h2 className="font-display text-2xl text-forest">Weight & Metabolic Health</h2>
-            <p className="mt-3 text-muted">
-              Choose this path if you want support for your own health goals, including gut health, liver health, and insulin sensitivity.
-            </p>
-          </Card>
-          <Card>
-            <h2 className="font-display text-2xl text-forest">Health Coach Training</h2>
-            <p className="mt-3 text-muted">
-              Choose this path if you want to learn to guide others. Some people may later do both; the brief does not require a set sequence.
-            </p>
-          </Card>
-        </div>
+      <Section className="bg-white">
+        <SectionHeading
+          title="What guidance you receive"
+          description="Short notes on the six pillars. Full guidance lives on the About page."
+        />
+        <ul className="grid gap-4 md:grid-cols-2">
+          {pillars.map((pillar) => (
+            <li key={pillar.title} className="flex gap-4 rounded-3xl border border-line bg-cream p-4">
+              <IconCircle>
+                <LeafIcon />
+              </IconCircle>
+              <div>
+                <h2 className="font-display text-xl text-forest">{pillar.title}</h2>
+                <p className="mt-2 text-sm leading-6 text-muted">{pillar.text.split(". ")[0]}.</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Section>
       <Section>
-        <SectionHeading title="How to join" />
-        <ol className="space-y-3 text-muted">
-          <li>1. Choose a program.</li>
-          <li>2. Read the program page.</li>
-          <li>3. Send an inquiry on the Contact page or message Instagram.</li>
-        </ol>
-        <p className="mt-4 text-sm text-muted">
-          Fees, dates, and eligibility will be confirmed by the trust. Instagram may carry the live registration link.
-        </p>
-        <div className="mt-8">
-          <SectionHeading title="Related learning" />
-          <p className="text-muted">
-            YouTube education and the Women&apos;s Health Planner can support your learning. They do not replace coaching.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Button href="/resources" variant="secondary">
-              View resources
-            </Button>
-            <Button href="/resources/womens-health-planner" variant="secondary">
-              Women&apos;s Health Planner
-            </Button>
-          </div>
-        </div>
-      </Section>
-      <Section className="bg-white/60">
-        <SectionHeading title="FAQ" />
-        <div className="space-y-4">
-          {[
-            ["Where are programs held?", "Pune. Exact venue to be confirmed."],
-            ["Is this medical treatment?", "No. The trust offers education, motivation, and community support."],
-            ["How do I register?", "Use the Contact form or Instagram until a dedicated process is confirmed."],
-            ["What does it cost?", "To be confirmed."],
-          ].map(([q, a]) => (
-            <Card key={q}>
-              <h2 className="font-semibold text-forest">{q}</h2>
-              <p className="mt-2 text-sm text-muted">{a}</p>
-            </Card>
+        <SectionHeading
+          title="Community initiatives"
+          description="These activities sit alongside yoga and camps."
+        />
+        <ul className="grid gap-4 md:grid-cols-2">
+          {communityInitiatives.map((item) => (
+            <li key={item.title} className="flex gap-4 rounded-3xl border border-line bg-white p-5">
+              <IconCircle>
+                <LeafIcon />
+              </IconCircle>
+              <div>
+                <h2 className="font-display text-xl text-forest">{item.title}</h2>
+                <p className="mt-2 text-sm leading-6 text-muted">{item.text}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href="/contact">Contact us to join</Button>
-          <Button href="https://www.instagram.com/aarogyasampada360/" variant="secondary" external>
-            Message on Instagram
-          </Button>
-        </div>
+        </ul>
       </Section>
-      <CtaBand primaryHref="/contact" primaryLabel="Contact us to join" />
+      <CtaBand primaryHref="/programs/regular-yoga" primaryLabel="Ask about yoga" secondaryHref="/contact?interest=Wellness%20Camps" secondaryLabel="Request a camp" />
     </>
   );
 }

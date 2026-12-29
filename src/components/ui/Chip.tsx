@@ -3,11 +3,11 @@ export function Chip({
   tone = "green",
 }: {
   children: React.ReactNode;
-  tone?: "green" | "gold";
+  tone?: "green" | "gold" | "maroon";
 }) {
   const styles =
-    tone === "gold"
-      ? "bg-[#f4ead2] text-[#7a5b16]"
+    tone === "maroon" || tone === "gold"
+      ? "bg-maroon/10 text-maroon"
       : "bg-fresh/40 text-forest";
 
   return (

@@ -1,19 +1,23 @@
 import Image from "next/image";
-import type { SiteImage } from "@/lib/unsplash";
+import type { SiteImage } from "@/lib/images";
 
 export function Photo({
   image,
   className = "",
   priority = false,
   sizes = "(max-width: 768px) 100vw, 50vw",
+  fit = "cover",
+  objectPosition,
 }: {
   image: SiteImage;
   className?: string;
   priority?: boolean;
   sizes?: string;
+  fit?: "cover" | "contain";
+  objectPosition?: string;
 }) {
   return (
-    <figure className={`overflow-hidden ${className}`}>
+    <figure className={`photo-fade overflow-hidden bg-cream ${className}`}>
       <Image
         src={image.src}
         alt={image.alt}
@@ -21,14 +25,26 @@ export function Photo({
         height={image.height}
         priority={priority}
         sizes={sizes}
-        className="h-full w-full object-cover"
+        className={`h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`}
+        style={objectPosition ? { objectPosition } : undefined}
       />
-      {image.source === "unsplash" && image.creditName && image.creditUrl ? (
-        <figcaption className="sr-only">
-          Photo by {image.creditName} on Unsplash
-        </figcaption>
-      ) : null}
     </figure>
+  );
+}
+
+export function EmptyPhoto({
+  className = "",
+  label = "Camp photograph coming soon",
+}: {
+  className?: string;
+  label?: string;
+}) {
+  return (
+    <div
+      className={`flex items-center justify-center bg-fresh/20 text-center text-sm text-muted ${className}`}
+    >
+      <p className="px-4">{label}</p>
+    </div>
   );
 }
 
@@ -43,15 +59,44 @@ export function PhotoCredit({ image }: { image: SiteImage }) {
       <a href={image.creditUrl} className="underline" target="_blank" rel="noreferrer">
         {image.creditName}
       </a>{" "}
-      on{" "}
-      <a
-        href="https://unsplash.com/?utm_source=arogya_sampada_360&utm_medium=referral"
-        className="underline"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Unsplash
-      </a>
+      on Unsplash
     </p>
+  );
+}
+
+export function FounderPortrait({
+  image,
+  className = "",
+}: {
+  image: SiteImage;
+  className?: string;
+}) {
+  return (
+    <div className={`relative mx-auto overflow-hidden rounded-full bg-cream ${className}`}>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        className="h-full w-full object-cover object-top"
+      />
+    </div>
+  );
+}
+
+export function Monogram({
+  initials,
+  className = "",
+}: {
+  initials: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`mx-auto flex items-center justify-center rounded-full bg-forest font-display text-3xl text-white ${className}`}
+      aria-hidden="true"
+    >
+      {initials}
+    </div>
   );
 }
